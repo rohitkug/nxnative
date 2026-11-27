@@ -22,8 +22,9 @@ romfs_marker	EnderLilies/Content/Paks/EnderLilies-Switch.pak
 zip_store	.bank:.pak:.ucas:.metallib
 
 # ---- Memory ----
-mem_reserve	0x1028000000
-mem_alias	0x1000000000
+# Standard 5 GB Switch 1 virtual-address-memory layout (the Mac expands alias to 64 GB automatically); the shared Unreal rewriter rules gate FMallocBinned3 and size the region to fit.
+mem_reserve	0x140000000
+mem_alias	0x118000000
 mem_stack	0x10000000
 app_pool	0xCD500000
 sys_resource	0x1000000
